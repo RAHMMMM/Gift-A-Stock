@@ -1,63 +1,45 @@
 # Gift a Stock
 
-Give someone a real piece of NVIDIA, Tesla or Apple, as a link.
+Send someone a Robinhood Stock Token as a link. They open it and claim it to their wallet. No signup, no address needed.
 
-Gift a Stock wraps a Robinhood Stock Token in a link. The recipient taps it, unwraps the card and claims the stock into any wallet. No app, no signup, no wallet address needed.
+https://giftastock.xyz
 
-Live: https://giftastock.xyz
-Whitepaper: https://giftastock.xyz/whitepaper
+## How it works
 
-## How a gift works
+When you wrap a gift the app makes a new wallet in your browser and sends the stock tokens into it, plus a little ETH so the claim costs the receiver nothing.
 
-1. The sender picks one of 13 Stock Tokens (NVDA, TSLA, AAPL, SPY, QQQ, MSFT, GOOGL, AMZN, META, COIN, MSTR, PLTR, AMD) and an amount.
-2. The app creates a brand new wallet in the sender's browser. This is the gift wallet.
-3. The sender's wallet moves the Stock Tokens plus a few cents of ETH into the gift wallet. The ETH pays the claim fee, so claiming is free.
-4. The gift wallet's private key is put only in the gift link, after the `#`. Browsers never send that part of a link to a server, so the key never reaches Gift a Stock.
-5. Whoever opens the link can move the stock from the gift wallet into their own wallet.
-6. Until it is claimed, the sender can take the gift back from My gifts on the device they wrapped it on. Gifts do not expire.
+The private key of that wallet goes in the link after the `#`. Browsers don't send the part after `#` to the server, so we never see it. Whoever has the link can claim.
 
-Gift a Stock never holds a gift. There is no app fee.
+If nobody claims it you can take it back from My gifts (same device). Gifts don't expire.
 
-## Security model
+No fees on our side. You only pay gas.
 
-* Each gift lives in its own fresh wallet, created client side.
-* The key exists only in the link fragment (`#...`), which is never sent in HTTP requests.
-* No private keys, seed phrases or API keys are stored in this repository.
-* Chain reads go through the public Robinhood Chain RPC (`rpc.mainnet.chain.robinhood.com`) via a small proxy route.
-* Treat a gift link like cash: anyone who opens it can claim it.
+## Where to look
 
-## Verify it yourself
+`source/app.formatted.js` is the deployed bundle run through prettier. The interesting bits:
 
-You do not have to trust us. In the formatted bundle you can see the whole gift flow:
+- [L18448](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18448) new gift wallet
+- [L18464](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18464) link with the key in the hash
+- [L18482](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18482) token transfer into the gift wallet
+- [L18486](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18486) ETH top up for the claim
+- [L18120](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18120) reading the key back from the hash
 
-* [Line 18448](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18448): a brand new wallet is created in your browser for each gift.
-* [Line 18464](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18464): the gift link is built with that wallet's key after the `#`, so it never goes to a server.
-* [Line 18482](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18482): your Stock Tokens are moved into the gift wallet.
-* [Line 18486](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18486): a few cents of ETH are added so the recipient claims for free.
-* [Line 18120](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18120): when a link is opened, the key is read from the `#` part of the address only.
+Unminified source and the api routes are coming in a later push.
 
-## Repository layout
+## Files
 
 ```
-public/
-  index.html        app shell
-  app.js            app bundle as deployed (compiled)
-  s.css, drop.css   styles
-  whitepaper.html   whitepaper
-  icon.svg          logo
-source/
-  app.formatted.js  the same bundle, formatted so it is easier to read
-vercel.json         routes
+public/      what's served on giftastock.xyz
+source/      formatted copy of public/app.js
+vercel.json  routes
 ```
 
-## Status
+## Stocks
 
-This first public release contains the site exactly as it runs in production, including the compiled app bundle. The readable app source (wrap, claim, take back) and the API routes are being cleaned up and will be added here in the next update.
+NVDA TSLA AAPL SPY QQQ MSFT GOOGL AMZN META COIN MSTR PLTR AMD
 
-## Chain
+Robinhood Chain mainnet, RPC `rpc.mainnet.chain.robinhood.com`.
 
-Robinhood Chain mainnet. Stock Tokens are ERC-20 tokens issued by Robinhood Assets (Jersey) Limited.
+## Notes
 
-## Disclaimer
-
-Gift a Stock is independent software and is not affiliated with Robinhood. Stock Tokens are tokenized debt securities that track share prices; they are not shares and carry no voting rights. Not available to US persons or in restricted jurisdictions. Not financial advice.
+Not affiliated with Robinhood. Stock Tokens are debt securities issued by Robinhood Assets (Jersey) Limited, they track the share price but aren't shares. Not available to US persons. Not financial advice.
