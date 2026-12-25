@@ -26,6 +26,16 @@ Gift a Stock never holds a gift. There is no app fee.
 * Chain reads go through the public Robinhood Chain RPC (`rpc.mainnet.chain.robinhood.com`) via a small proxy route.
 * Treat a gift link like cash: anyone who opens it can claim it.
 
+## Verify it yourself
+
+You do not have to trust us. In the formatted bundle you can see the whole gift flow:
+
+* [Line 18448](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18448): a brand new wallet is created in your browser for each gift.
+* [Line 18464](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18464): the gift link is built with that wallet's key after the `#`, so it never goes to a server.
+* [Line 18482](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18482): your Stock Tokens are moved into the gift wallet.
+* [Line 18486](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18486): a few cents of ETH are added so the recipient claims for free.
+* [Line 18120](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18120): when a link is opened, the key is read from the `#` part of the address only.
+
 ## Repository layout
 
 ```
