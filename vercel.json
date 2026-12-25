@@ -1,0 +1,1 @@
+{ "rewrites": [{ "source": "/g", "destination": "/api/gift" }, { "source": "/whitepaper", "destination": "/whitepaper.html" }] }

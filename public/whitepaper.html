@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Whitepaper | Gift a Stock</title>
+<meta name='description' content='How Gift a Stock works: real Robinhood Stock Tokens, wrapped in a link, held by nobody but the link.'>
+<meta property='og:title' content='Gift a Stock whitepaper'>
+<meta property='og:description' content='Give someone a real piece of a company, as a link.'>
+<link rel='icon' href='/icon.svg'>
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap' rel='stylesheet'>
+<style>
+:root{--bg:#050C07;--ink:#F4F1E8;--dim:#93A196;--dim2:#5B6A5F;--line:rgba(244,241,232,.08);--line2:rgba(244,241,232,.15);--lime:#C6FF3A;--red:#FF3B3B;--b:'Geist',system-ui,sans-serif;--m:'Geist Mono',ui-monospace,monospace;--s:'Instrument Serif',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font:16px/1.65 var(--b);-webkit-font-smoothing:antialiased}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(1000px 700px at 85% -10%,rgba(198,255,58,.12),transparent 60%),radial-gradient(900px 700px at -10% 45%,rgba(255,59,59,.06),transparent 60%),var(--bg)}
+a{color:inherit}::selection{background:rgba(198,255,58,.35);color:#000}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(5,12,7,.7);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px var(--b);letter-spacing:-.02em}
+.logo img{width:30px;height:30px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 16px;font:600 14px var(--b);text-decoration:none;background:var(--lime);color:#0A1400;box-shadow:0 10px 40px rgba(198,255,58,.25)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:220px 1fr;gap:56px}
+nav.toc{position:sticky;top:96px;align-self:start;padding-top:72px}
+nav.toc a{display:block;color:var(--dim);text-decoration:none;font:13px var(--m);padding:7px 0;border-left:1px solid var(--line2);padding-left:14px}
+nav.toc a:hover{color:var(--lime);border-color:var(--lime)}
+main{padding:72px 0 40px;min-width:0}
+.kick{font:12px var(--m);letter-spacing:.18em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.kick:before{content:'';width:18px;height:1px;background:var(--lime)}
+h1{font:300 clamp(44px,6vw,84px)/.95 var(--b);letter-spacing:-.05em;margin-bottom:22px}
+.it{font-family:var(--s);font-style:italic;font-weight:400;color:var(--lime)}
+.lede{font-size:19px;color:var(--dim);max-width:640px}
+.meta{font:12.5px var(--m);color:var(--dim2);margin-top:20px}
+section{padding:64px 0 8px;border-top:1px solid var(--line);margin-top:56px}
+h2{font:300 clamp(30px,3.6vw,46px)/1.05 var(--b);letter-spacing:-.04em;margin-bottom:18px}
+h2 small{display:block;font:12px var(--m);letter-spacing:.16em;color:var(--dim2);text-transform:uppercase;margin-bottom:10px}
+p{color:#D8D6CE;margin-bottom:14px;max-width:720px}
+p b,li b{color:var(--ink);font-weight:500}
+ul,ol{margin:0 0 16px 0;padding:0;list-style:none;max-width:720px}
+ul li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--line);color:#D8D6CE}
+ul li:before{content:'';position:absolute;left:4px;top:19px;width:7px;height:7px;background:var(--lime);transform:rotate(45deg);opacity:.8}
+ol{counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:16px 0 16px 56px;border-bottom:1px solid var(--line);color:#D8D6CE}
+ol li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:16px;font:12px var(--m);color:var(--lime);width:38px;height:26px;border:1px solid rgba(198,255,58,.3);border-radius:8px;display:grid;place-items:center;background:rgba(198,255,58,.06)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line2);border-radius:20px;padding:22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 18px}
+th{text-align:left;font:11.5px var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--line2)}
+td{padding:12px;border-bottom:1px solid var(--line);color:#D8D6CE;vertical-align:top}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.ph{border:1px solid var(--line2);border-radius:18px;padding:18px;background:rgba(255,255,255,.02)}
+.ph.now{border-color:rgba(198,255,58,.55);background:rgba(198,255,58,.07);box-shadow:0 0 0 1px rgba(198,255,58,.25) inset}
+.ph span{font:11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2)}
+.ph.now span{color:var(--lime)}
+.ph h3{font:400 21px var(--b);letter-spacing:-.02em;margin:8px 0 10px}
+.ph p{font-size:14px;color:var(--dim);margin:0 0 4px}
+.note{font:13px var(--m);color:var(--dim2)}
+.cta{text-align:center;padding:64px 24px;margin-top:64px;border:1px solid var(--line2);border-radius:28px;background:radial-gradient(600px 300px at 50% 0%,rgba(198,255,58,.14),transparent 70%),rgba(255,255,255,.02)}
+.cta h2{margin-bottom:22px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 22px 40px;color:var(--dim2);font-size:12px;text-align:center}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;gap:0}nav.toc{display:none}.road{grid-template-columns:1fr 1fr}main{padding-top:40px}}
+@media(max-width:520px){.road{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class='bar'><a class='logo' href='/'><img src='/icon.svg' alt=''>Gift a Stock</a><div class='sp'></div><a class='btn' href='/#make'>Wrap a stock</a></div></header>
+<div class='wrap'>
+<nav class='toc'>
+<a href='#abstract'>Abstract</a><a href='#problem'>The problem</a><a href='#how'>How a gift works</a><a href='#hood'>Under the hood</a><a href='#who'>Who it is for</a><a href='#token'>The token</a><a href='#security'>Security and trust</a><a href='#roadmap'>Roadmap</a><a href='#risks'>Risks</a>
+</nav>
+<main>
+<div class='kick'>Whitepaper</div>
+<h1>Give someone a piece of <span class='it'>the market.</span></h1>
+<p class='lede'>Gift a Stock wraps a real Robinhood Stock Token in a link. They tap, and it is theirs. No app, no signup, and nobody holds it but the link.</p>
+<p class='meta'>Version 1 / December 2026 / Built on Robinhood Chain</p>
+
+<section id='abstract'><h2><small>01</small>Abstract</h2>
+<p>Gift a Stock lets anyone send a real piece of a company, like Apple or NVIDIA, as a link. The sender picks a Robinhood Stock Token and an amount, wraps it once, and gets a gift link to drop in a chat, a card or a post. The recipient opens the link, unwraps the card and claims the stock into any wallet. Until it is claimed, the sender can take it back at any time.</p>
+<p>It runs on Robinhood Chain, where stock tokens are ordinary ERC-20 tokens that can be held and moved from any compatible wallet. Gift a Stock turns that into the simplest way to give someone their first share: no app or signup for the recipient, nobody in the middle holding the gift, and the whole thing settles on chain.</p></section>
+
+<section id='problem'><h2><small>02</small>The problem</h2>
+<p>Giving someone a stock should be as easy as sending money, but it is not. Today it usually means one of three things:</p>
+<ul><li><b>Brokerage gifting.</b> Both people need accounts at the same broker, identity checks and a transfer form. Most gifts die at the signup step.</li>
+<li><b>Cash and a promise.</b> You send money and hope they buy the stock. The gift loses its meaning and often never becomes an investment.</li>
+<li><b>Gift cards for stocks.</b> A voucher that still has to be redeemed through an app, usually in one country only.</li></ul>
+<p>Stock tokens on chain fix the plumbing. What is missing is the gift experience: sending a token today means asking for a wallet address first, which ruins the surprise. Gift a Stock removes that step.</p></section>
+
+<section id='how'><h2><small>03</small>How a gift works</h2>
+<p>A gift takes under a minute to send and one tap to claim.</p>
+<ol><li><b>Pick a stock.</b> Choose from 13 Stock Tokens: NVDA, TSLA, AAPL, SPY, QQQ, MSFT, GOOGL, AMZN, META, COIN, MSTR, PLTR and AMD, each with a live price chart.</li>
+<li><b>Set the value.</b> Slide to any amount or tap a preset from $5 to $250. The app shows how many shares that buys at today's price.</li>
+<li><b>Choose who it is for.</b> One person gets a gift link they unwrap. A group drop lets several people grab from one link, as a Lucky split with one big winner or an Even split. New group drops are paused while they move to a smart contract.</li>
+<li><b>Make it personal.</b> Pick Christmas, Birthday, Congrats or Just because, add your name and a message, and watch a live preview of the exact card they will unwrap.</li>
+<li><b>Wrap it.</b> Your wallet moves the Stock Tokens you hold on Robinhood Chain, plus a few cents of ETH, into a fresh gift link.</li>
+<li><b>Send and unwrap.</b> Share the link privately or as a QR code. They tap, unwrap the card and claim the stock into any wallet, for free.</li></ol></section>
+
+<section id='hood'><h2><small>04</small>Under the hood</h2>
+<p>Every gift lives in its own fresh wallet, and only the person holding the link can open it. Gift a Stock never holds anything.</p>
+<p><b>Robinhood Chain.</b> A permissionless Layer 2 built for financial services and tokenized real world assets, live on mainnet since July 1, 2026. Transactions are processed in the order they arrive, so nobody can pay more to jump ahead of a claim.</p>
+<p><b>Stock Tokens.</b> Each one is a standard ERC-20 contract with 18 decimals, backed 1:1 by underlying shares held by a licensed custodian. Because they are plain ERC-20s, a gift wallet can hold and release any of them.</p>
+<p><b>A wallet per gift.</b> When you wrap a gift, the app creates a brand new wallet in your browser and your wallet moves two things into it:</p>
+<div class='card'><table><tr><th>What goes into the gift wallet</th><th>Why</th></tr>
+<tr><td>The Stock Token amount you chose</td><td>It is the gift</td></tr>
+<tr><td>A few cents of ETH</td><td>It pays the network fee, so claiming is free for the recipient</td></tr></table></div>
+<p><b>The link is the key.</b> The gift wallet's private key is placed only in the gift link, after the # sign. Browsers never send that part of a link to any server, so the key never reaches Gift a Stock. Opening the link lets the recipient move the stock from the gift wallet into their own wallet.</p>
+<p><b>Taking a gift back.</b> Gifts do not expire. Until one is claimed, the sender can open My gifts on the device they wrapped it on and tap Take back, or open their own link and claim it to themselves.</p>
+<p><b>Live prices.</b> Each card shows what the gift is worth today, using the Chainlink price feed that comes with every Stock Token.</p></section>
+
+<section id='who'><h2><small>05</small>Who it is for</h2>
+<p>Anyone who wants a gift that grows instead of one that gets forgotten.</p>
+<ul><li><b>Holidays and birthdays.</b> A share of the company behind their favourite phone, game or car, in a card they open on the day.</li>
+<li><b>First investments.</b> Parents, aunties and older siblings giving a young person their first stock, with the story of why that company.</li>
+<li><b>Creators and communities.</b> Giveaways where winners get a stock instead of a shoutout.</li>
+<li><b>Teams and clients.</b> Thank you gifts and milestone rewards that are more memorable than a voucher.</li>
+<li><b>Onboarding to Robinhood Chain.</b> A first gift is often someone's first wallet. It should feel like receiving a present, not filling in a form.</li></ul></section>
+
+<section id='token'><h2><small>06</small>The token</h2>
+<p>The Gift a Stock token is the community and rewards layer around the app. Gifting never requires the token: anyone can wrap or claim a stock.</p>
+<p><b>Cost today.</b> Gift a Stock charges no app fee. The only cost is Robinhood Chain's small network fee, plus a few cents of ETH added to each gift so the recipient claims for free. Planned holder perks:</p>
+<div class='card'><table><tr><th>Planned perk</th><th>What it means for holders</th></tr>
+<tr><td>Premium card designs</td><td>Seasonal and exclusive card themes</td></tr>
+<tr><td>Bigger group drops</td><td>Larger drops for communities and giveaways</td></tr>
+<tr><td>Early access</td><td>New features, such as scheduled gifts, first</td></tr></table></div>
+<p><b>Status.</b> Holder perks are planned and not live yet. Details will be announced before they launch.</p></section>
+
+<section id='security'><h2><small>07</small>Security and trust</h2>
+<p>Gift a Stock never takes custody of a gift: each gift sits in its own wallet, and the link is the only key.</p>
+<ul><li><b>No keys on our servers.</b> The gift wallet's key lives only in the link, after the #, which browsers never send to a server.</li>
+<li><b>Treat the link like cash.</b> Whoever opens it can claim it. Send it privately to one person.</li>
+<li><b>Lost link, no problem.</b> Until it is claimed, the sender can take the gift back from My gifts on the device they wrapped it on.</li>
+<li><b>Group drops go on chain.</b> New group drops are paused while they move to a smart contract. Drops already sent can still be grabbed, and senders can take back what is left.</li></ul></section>
+
+<section id='roadmap'><h2><small>08</small>Roadmap</h2>
+<p>Phase 1 is live for the holidays. Next, group drops move to a smart contract, then gifting scales to hundreds of people at once.</p>
+<div class='road'>
+<div class='ph now'><span>Live now</span><h3>1. Launch</h3><p>Gift any of 13 stocks</p><p>Claim by link</p><p>Holiday card designs</p><p>Take back anytime</p></div>
+<div class='ph'><span>Next</span><h3>2. Better gifts</h3><p>Scheduled delivery</p><p>Group drops on chain</p><p>Printable QR cards</p><p>Holder perks</p></div>
+<div class='ph'><span>Later</span><h3>3. At scale</h3><p>Bulk giveaway links</p><p>X and Telegram bots</p><p>Stock baskets</p><p>Creator dashboard</p></div>
+<div class='ph'><span>Future</span><h3>4. Grow</h3><p>Recurring gifts</p><p>Partner wallets</p><p>More occasions</p><p>Holder rewards</p></div>
+</div>
+<p class='note'>Dates for phases 2 to 4 will be set once launch feedback is in.</p></section>
+
+<section id='risks'><h2><small>09</small>Risks and disclaimers</h2>
+<p>Gift a Stock is independent software and is not made, endorsed or operated by Robinhood.</p>
+<ul><li><b>What a Stock Token is.</b> Stock Tokens are tokenized debt securities issued by Robinhood Assets (Jersey) Limited. They give economic exposure to the underlying security but no legal or beneficial rights in it, and no ownership or voting rights.</li>
+<li><b>Who can hold them.</b> Stock Tokens are not available to US persons and are restricted in the United Kingdom, Canada, Switzerland and other places. Senders and recipients are responsible for checking that they are eligible where they live.</li>
+<li><b>Market risk.</b> The value of a gifted stock goes up and down with the market. A gift can be worth less when claimed than when sent.</li>
+<li><b>Software risk.</b> Software can have bugs, and a link that leaks can be claimed by someone else. Do not gift more than you are comfortable risking.</li>
+<li><b>The token.</b> The Gift a Stock token is a utility and rewards token. It is not a share in the company and carries no promise of profit.</li></ul>
+<p>Nothing in this paper is financial advice.</p></section>
+
+<div class='cta'><div class='kick' style='justify-content:center'>This Christmas</div><h2>Skip the socks. <span class='it'>Gift the stock.</span></h2><a class='btn' href='/#make'>Wrap a stock</a></div>
+</main>
+</div>
+<footer>Gift a Stock / Built on Robinhood Chain / Not affiliated with Robinhood / Not financial advice</footer>
+</body>
+</html>
