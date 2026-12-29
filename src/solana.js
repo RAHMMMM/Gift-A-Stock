@@ -238,18 +238,18 @@ export async function wrapFromWallet (stock, shares, gift) {
 // ---------- reading a gift ----------
 
 export async function readGift (giftPk) {
-  const [tokens, lamports] = await Promise.all([
-    rpc.getParsedTokenAccountsByOwner(giftPk, { programId: T22 }),
-    rpc.getBalance(giftPk)
-  ])
+  // a gift's token accounts are always the standard ones, so derive them and
+  // read all of them in one cheap call (public nodes refuse owner scans)
+  const atas = STOCKS.map(st => getAssociatedTokenAddressSync(new PublicKey(st.mint), giftPk, true, T22))
+  const [infos, lamports] = await Promise.all([rpc.getMultipleAccountsInfo(atas), rpc.getBalance(giftPk)])
+
   const items = []
-  for (const { pubkey, account } of tokens.value) {
-    const info = account.data.parsed.info
-    const stock = byMint(info.mint)
-    if (!stock) continue
-    // the RPC already applies the scaled ui multiplier to uiAmountString
-    const raw = BigInt(info.tokenAmount.amount)
-    items.push({ stock, ata: pubkey, raw, shares: Number(info.tokenAmount.uiAmountString || 0) })
+  for (let k = 0; k < STOCKS.length; k++) {
+    const info = infos[k]
+    if (!info) continue
+    const raw = Buffer.from(info.data).readBigUInt64LE(64)
+    const { mult } = await mintInfo(STOCKS[k].mint)
+    items.push({ stock: STOCKS[k], ata: atas[k], raw, shares: rawToShares(raw, mult) })
   }
   return { items: items.filter(i => i.raw > 0n), empties: items.filter(i => i.raw === 0n), lamports }
 }
