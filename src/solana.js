@@ -241,7 +241,12 @@ export async function readGift (giftPk) {
   // a gift's token accounts are always the standard ones, so derive them and
   // read all of them in one cheap call (public nodes refuse owner scans)
   const atas = STOCKS.map(st => getAssociatedTokenAddressSync(new PublicKey(st.mint), giftPk, true, T22))
-  const [infos, lamports] = await Promise.all([rpc.getMultipleAccountsInfo(atas), rpc.getBalance(giftPk)])
+  const [a, b, lamports] = await Promise.all([
+    rpc.getMultipleAccountsInfo(atas.slice(0, 6)),
+    rpc.getMultipleAccountsInfo(atas.slice(6)),
+    rpc.getBalance(giftPk)
+  ])
+  const infos = [...a, ...b]
 
   const items = []
   for (let k = 0; k < STOCKS.length; k++) {
