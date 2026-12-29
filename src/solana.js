@@ -147,18 +147,34 @@ export async function quoteBuy (stock, usd, exclude = EXCLUDE_DEXES) {
   const sol = prices.SOL
   if (!sol) throw new Error('SOL price not loaded yet')
   const lamports = Math.round(usd / sol * 1e9)
-  const q = await jup(`/swap/v1/quote?inputMint=${SOL_MINT}&outputMint=${stock.mint}&amount=${lamports}&slippageBps=${SLIPPAGE_BPS}&restrictIntermediateTokens=true${exclude.length ? '&excludeDexes=' + encodeURIComponent(exclude.join(',')) : ''}`)
-  if (!q || !q.outAmount) throw new Error('No route for ' + stock.s + ' right now')
-
   const { mult } = await mintInfo(stock.mint)
-  const shares = rawToShares(q.outAmount, mult)
-  const worth = shares * (prices[stock.s] || 0)
-  const impact = Math.max(Number(q.priceImpactPct || 0) * 100, prices[stock.s] ? (1 - worth / usd) * 100 : 0)
-  if (impact > MAX_IMPACT_PCT) {
-    throw new Error(`${stock.s} is too thin right now (${impact.toFixed(1)}% price impact). Try a smaller gift or another stock.`)
+
+  // direct SOL > stock routes are preferred: multi hop routes into a fresh
+  // gift account failed in dry runs, so they are only a fallback
+  let best = null
+  for (const direct of [true, false]) {
+    let q
+    try {
+      q = await jup(`/swap/v1/quote?inputMint=${SOL_MINT}&outputMint=${stock.mint}&amount=${lamports}&slippageBps=${SLIPPAGE_BPS}` +
+        `&restrictIntermediateTokens=true${direct ? '&onlyDirectRoutes=true' : ''}` +
+        (exclude.length ? '&excludeDexes=' + encodeURIComponent(exclude.join(',')) : ''))
+    } catch {
+      continue
+    }
+    if (!q?.outAmount) continue
+    const shares = rawToShares(q.outAmount, mult)
+    const worth = shares * (prices[stock.s] || 0)
+    const impact = Math.max(Number(q.priceImpactPct || 0) * 100, prices[stock.s] ? (1 - worth / usd) * 100 : 0)
+    const venues = (q.routePlan || []).map(r => r.swapInfo?.label).filter(Boolean)
+    best = { q, lamports, shares, impact, venues }
+    if (impact <= MAX_IMPACT_PCT) break
   }
-  const venues = (q.routePlan || []).map(r => r.swapInfo?.label).filter(Boolean)
-  return { q, lamports, shares, impact, venues }
+
+  if (!best) throw new Error('No route for ' + stock.s + ' right now')
+  if (best.impact > MAX_IMPACT_PCT) {
+    throw new Error(`${stock.s} is too thin right now (${best.impact.toFixed(1)}% price impact). Try a smaller gift or another stock.`)
+  }
+  return best
 }
 
 export async function wrapWithSol (stock, quote, gift) {
