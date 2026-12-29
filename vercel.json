@@ -1,5 +1,8 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/g", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/g", "destination": "/index.html" },
+    { "source": "/whitepaper", "destination": "/whitepaper.html" }
+  ]
 }

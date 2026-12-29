@@ -1,5 +1,6 @@
 // Solana JSON RPC proxy. Keeps the RPC key out of the browser and only
-// forwards the calls the app actually makes.
+// forwards the calls the app actually makes. Falls back to public nodes
+// when the main one is rate limited or down.
 const ALLOWED = new Set([
   'getAccountInfo', 'getMultipleAccounts', 'getBalance', 'getLatestBlockhash',
   'getMinimumBalanceForRentExemption', 'getTokenAccountBalance', 'getTokenAccountsByOwner',
@@ -7,7 +8,11 @@ const ALLOWED = new Set([
   'getTokenLargestAccounts'
 ])
 
-const UPSTREAM = process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com'
+const UPSTREAMS = [
+  process.env.SOLANA_RPC_URL,
+  'https://solana-rpc.publicnode.com',
+  'https://api.mainnet-beta.solana.com'
+].filter(Boolean)
 
 export default async function handler (req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' })
@@ -18,15 +23,19 @@ export default async function handler (req, res) {
     return res.status(400).json({ error: 'method not allowed' })
   }
 
-  try {
-    const r = await fetch(UPSTREAM, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body)
-    })
-    res.status(r.status).setHeader('content-type', 'application/json')
-    res.send(await r.text())
-  } catch (e) {
-    res.status(502).json({ error: 'rpc unreachable' })
+  let last = { status: 502, text: JSON.stringify({ error: 'rpc unreachable' }) }
+  for (const url of UPSTREAMS) {
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body)
+      })
+      const text = await r.text()
+      last = { status: r.status, text }
+      if (r.status !== 429 && r.status < 500 && !text.includes('"code": 429') && !text.includes('"code":429')) break
+    } catch {}
   }
+  res.status(last.status).setHeader('content-type', 'application/json')
+  res.send(last.text)
 }
