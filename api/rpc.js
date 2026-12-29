@@ -10,8 +10,8 @@ const ALLOWED = new Set([
 
 const UPSTREAMS = [
   process.env.SOLANA_RPC_URL,
-  'https://solana-rpc.publicnode.com',
-  'https://api.mainnet-beta.solana.com'
+  'https://api.mainnet-beta.solana.com',
+  'https://solana-rpc.publicnode.com'
 ].filter(Boolean)
 
 export default async function handler (req, res) {
@@ -33,7 +33,10 @@ export default async function handler (req, res) {
       })
       const text = await r.text()
       last = { status: r.status, text }
-      if (r.status !== 429 && r.status < 500 && !text.includes('"code": 429') && !text.includes('"code":429')) break
+      // only move on when the node itself refused or failed, never on a
+      // normal rpc error like a failed simulation
+      const refused = r.status !== 200 || /"code":\s*(429|-32602|-32005)/.test(text)
+      if (!refused) break
     } catch {}
   }
   res.status(last.status).setHeader('content-type', 'application/json')
