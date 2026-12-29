@@ -55,7 +55,9 @@ export async function checkPage () {
       if (PublicKey.isOnCurve(owner.toBytes())) { holder = owner; break }
     }
     log(!!holder, 'pretend gift wallet ' + holder)
-    const state = await readGift(holder)
+    const full = await readGift(holder)
+    // a real gift holds one stock, so only move the NVDA
+    const state = { ...full, items: full.items.filter(i => i.stock.s === nv.s), empties: [] }
     log(state.items.length > 0, 'read gift: ' + state.items.map(i => i.shares + ' ' + i.stock.s).join(', ') + ', ' + state.lamports + ' lamports')
     const to = Keypair.generate().publicKey
     const tx = await buildClaim(holder, state, to)
