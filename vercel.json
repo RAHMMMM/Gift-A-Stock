@@ -1,1 +1,8 @@
-{ "rewrites": [{ "source": "/g", "destination": "/api/gift" }, { "source": "/whitepaper", "destination": "/whitepaper.html" }] }
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/g", "destination": "/index.html" },
+    { "source": "/whitepaper", "destination": "/whitepaper.html" }
+  ]
+}

@@ -1,45 +1,59 @@
 # Gift a Stock
 
-Send someone a Robinhood Stock Token as a link. They open it and claim it to their wallet. No signup, no address needed.
+Send someone a real stock as a link. They open it and claim it to any Solana wallet.
 
-https://giftastock.xyz
+Live: https://giftastock.xyz
 
 ## How it works
 
-When you wrap a gift the app makes a new wallet in your browser and sends the stock tokens into it, plus a little ETH so the claim costs the receiver nothing.
+Every gift is its own throwaway Solana wallet. The key only exists in the link, after the `#`, so it never reaches a server.
 
-The private key of that wallet goes in the link after the `#`. Browsers don't send the part after `#` to the server, so we never see it. Whoever has the link can claim.
+Wrapping is one transaction signed by the sender:
 
-If nobody claims it you can take it back from My gifts (same device). Gifts don't expire.
+1. open the gift wallet's token account for the stock
+2. send it about 0.004 SOL so the claim costs the receiver nothing
+3. swap SOL for the stock on Jupiter, straight into the gift's token account
 
-No fees on our side. You only pay gas.
+Claiming is one transaction signed by the gift key:
+
+1. open the receiver's token account (paid by the gift)
+2. move every share
+3. close the gift's token account
+4. sweep every remaining lamport to the receiver, leaving the gift wallet at zero
+
+Take back runs the same claim, pointed at the sender.
+
+Stocks are [xStocks](https://xstocks.com) by Backed: Token-2022, 8 decimals. The mints are in [`src/config.js`](src/config.js).
 
 ## Where to look
 
-`source/app.formatted.js` is the deployed bundle run through prettier. The interesting bits:
+| File | What |
+| --- | --- |
+| [`src/solana.js`](src/solana.js) | quotes, wrap and claim transactions, wallet |
+| [`src/home.js`](src/home.js) | landing page and the wrap form |
+| [`src/claim.js`](src/claim.js) | unwrap and claim page |
+| [`src/mine.js`](src/mine.js) | gifts made on this device, take back |
+| [`src/check.js`](src/check.js) | `/#/check`, dry runs wrap and claim on mainnet |
+| [`api/rpc.js`](api/rpc.js) | RPC proxy with a method allowlist |
 
-- [L18448](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18448) new gift wallet
-- [L18464](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18464) link with the key in the hash
-- [L18482](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18482) token transfer into the gift wallet
-- [L18486](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18486) ETH top up for the claim
-- [L18120](https://github.com/RAHMMMM/Gift-A-Stock/blob/main/source/app.formatted.js#L18120) reading the key back from the hash
+## Verify it yourself
 
-Unminified source and the api routes are coming in a later push.
+Open `https://giftastock.xyz/#/check`. It builds a real $10 wrap for every stock and a real claim, then runs them through `simulateTransaction` on mainnet. Nothing is signed or sent.
 
-## Files
+## Run it
 
 ```
-public/      what's served on giftastock.xyz
-source/      formatted copy of public/app.js
-vercel.json  routes
+npm install
+npm run build
+npx vercel dev
 ```
 
-## Stocks
-
-NVDA TSLA AAPL SPY QQQ MSFT GOOGL AMZN META COIN MSTR PLTR AMD
-
-Robinhood Chain mainnet, RPC `rpc.mainnet.chain.robinhood.com`.
+Set `SOLANA_RPC_URL` to your own RPC. Without it the proxy uses public nodes.
 
 ## Notes
 
-Not affiliated with Robinhood. Stock Tokens are debt securities issued by Robinhood Assets (Jersey) Limited, they track the share price but aren't shares. Not available to US persons. Not financial advice.
+Only direct SOL to stock routes are used. Multi hop routes into a fresh token account failed in testing.
+
+The old Robinhood Chain version is on the `robinhood` branch and still runs at giftastock-robinhood.vercel.app. Old `#/g/...` links are sent there.
+
+Not affiliated with Backed, xStocks or Jupiter. xStocks are not available to US persons. Not financial advice.
