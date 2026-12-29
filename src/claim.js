@@ -112,7 +112,7 @@ async function doClaim (gift, state, to) {
 
 // links made on the Robinhood Chain version
 export function legacyPage () {
-  const target = 'https://stocking-red.vercel.app/' + location.hash
+  const target = 'https://giftastock-robinhood.vercel.app/' + location.hash
   $('#app').innerHTML = `<section class="wrap center" style="padding-top:120px"><h2>This gift lives on <span class="it">Robinhood Chain.</span></h2>
     <p class="dim">It was wrapped before we moved to Solana. It still works on the original site.</p>
     <a class="btn p" href="${esc(target)}">${ICON.gift}Open it there</a></section>`

@@ -54,6 +54,6 @@ Set `SOLANA_RPC_URL` to your own RPC. Without it the proxy uses public nodes.
 
 Only direct SOL to stock routes are used. Multi hop routes into a fresh token account failed in testing.
 
-The old Robinhood Chain version is on `main` and still runs at stocking-red.vercel.app. Old `#/g/...` links are sent there.
+The old Robinhood Chain version is on `main` and still runs at giftastock-robinhood.vercel.app. Old `#/g/...` links are sent there.
 
 Not affiliated with Backed, xStocks or Jupiter. xStocks are not available to US persons. Not financial advice.
