@@ -12,8 +12,7 @@ export const STOCKS = [
   { s: 'META', n: 'Meta', mint: 'Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu', c: '#0866FF' },
   { s: 'COIN', n: 'Coinbase', mint: 'Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu', c: '#1652F0' },
   { s: 'MSTR', n: 'Strategy', mint: 'XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ', c: '#F7931A' },
-  { s: 'PLTR', n: 'Palantir', mint: 'XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4', c: '#C9D1D9' },
-  { s: 'AMD', n: 'AMD', mint: 'XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF', c: '#ED1C24' }
+  { s: 'PLTR', n: 'Palantir', mint: 'XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4', c: '#C9D1D9' }
 ]
 
 export const DECIMALS = 8

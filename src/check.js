@@ -46,8 +46,9 @@ export async function checkPage () {
 
     // claim: pretend a real holder of the token is the gift wallet
     const nv = STOCKS[0]
-    const big = await rpc.getTokenLargestAccounts(new PublicKey(nv.mint))
-    let holder
+    const given = new URLSearchParams(location.search).get('holder')
+    let holder = given ? new PublicKey(given) : null
+    const big = holder ? { value: [] } : await rpc.getTokenLargestAccounts(new PublicKey(nv.mint))
     for (const acc of big.value.slice(0, 8)) {
       const info = await rpc.getParsedAccountInfo(acc.address)
       const owner = new PublicKey(info.value.data.parsed.info.owner)
