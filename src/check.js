@@ -33,11 +33,12 @@ export async function checkPage () {
 
     for (const stock of STOCKS) {
       try {
-        const quote = await quoteBuy(stock, 10)
+        const exclude = new URLSearchParams(location.search).get('x')?.split(',').filter(Boolean)
+        const quote = await quoteBuy(stock, 10, exclude || undefined)
         const gift = Keypair.generate().publicKey
         const tx = await buildWrapWithSol(sender, stock, quote, gift)
         const r = await sim(tx)
-        log(!r.err, `wrap $10 ${stock.s}: ${quote.shares.toFixed(5)} shares, impact ${quote.impact.toFixed(2)}%, ${r.unitsConsumed} CU ${r.err ? JSON.stringify(r.err) + ' ' + (r.logs || []).slice(-3).join(' | ') : ''}`)
+        log(!r.err, `wrap $10 ${stock.s} via ${quote.venues.join(' > ')}: ${quote.shares.toFixed(5)} shares, impact ${quote.impact.toFixed(2)}% ${r.err ? JSON.stringify(r.err) : ''}`)
       } catch (e) {
         log(false, `wrap $10 ${stock.s}: ${e.message}`)
       }

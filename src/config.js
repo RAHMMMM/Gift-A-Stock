@@ -26,6 +26,9 @@ export const EXPLORER = 'https://solscan.io'
 export const MAX_IMPACT_PCT = 3
 export const SLIPPAGE_BPS = 100
 
+// venues that reject swaps routed into a third party token account
+export const EXCLUDE_DEXES = []
+
 // what each gift wallet gets on top of the stock, so the claim is free:
 // rent for the receiver's token account plus a little for fees
 export const CLAIM_FEE_BUFFER = 60_000 // lamports

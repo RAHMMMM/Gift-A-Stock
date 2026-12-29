@@ -10,7 +10,7 @@ import {
 import bs58 from 'bs58'
 import {
   STOCKS, DECIMALS, SOL_MINT, JUP, MAX_IMPACT_PCT, SLIPPAGE_BPS,
-  CLAIM_FEE_BUFFER, CLAIM_CU_LIMIT, CLAIM_CU_PRICE
+  CLAIM_FEE_BUFFER, CLAIM_CU_LIMIT, CLAIM_CU_PRICE, EXCLUDE_DEXES
 } from './config.js'
 
 export const rpc = new Connection(location.origin + '/api/rpc', { commitment: 'confirmed' })
@@ -143,11 +143,11 @@ async function claimFunding (mint) {
 
 // ---------- wrap: pay with SOL ----------
 
-export async function quoteBuy (stock, usd) {
+export async function quoteBuy (stock, usd, exclude = EXCLUDE_DEXES) {
   const sol = prices.SOL
   if (!sol) throw new Error('SOL price not loaded yet')
   const lamports = Math.round(usd / sol * 1e9)
-  const q = await jup(`/swap/v1/quote?inputMint=${SOL_MINT}&outputMint=${stock.mint}&amount=${lamports}&slippageBps=${SLIPPAGE_BPS}&restrictIntermediateTokens=true`)
+  const q = await jup(`/swap/v1/quote?inputMint=${SOL_MINT}&outputMint=${stock.mint}&amount=${lamports}&slippageBps=${SLIPPAGE_BPS}&restrictIntermediateTokens=true${exclude.length ? '&excludeDexes=' + encodeURIComponent(exclude.join(',')) : ''}`)
   if (!q || !q.outAmount) throw new Error('No route for ' + stock.s + ' right now')
 
   const { mult } = await mintInfo(stock.mint)
@@ -157,7 +157,8 @@ export async function quoteBuy (stock, usd) {
   if (impact > MAX_IMPACT_PCT) {
     throw new Error(`${stock.s} is too thin right now (${impact.toFixed(1)}% price impact). Try a smaller gift or another stock.`)
   }
-  return { q, lamports, shares, impact }
+  const venues = (q.routePlan || []).map(r => r.swapInfo?.label).filter(Boolean)
+  return { q, lamports, shares, impact, venues }
 }
 
 export async function wrapWithSol (stock, quote, gift) {
